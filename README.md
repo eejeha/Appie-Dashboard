@@ -60,7 +60,7 @@ Daarna ververst de integratie zelf de toegang (een token is 7 dagen geldig en wo
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install pytest-homeassistant-custom-component
+.venv/bin/pip install -r requirements_test.txt
 .venv/bin/python -m pytest
 ```
 
