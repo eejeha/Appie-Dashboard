@@ -96,6 +96,9 @@ class LatestReceiptSensor(_Base, SensorEntity):
             "discounts": detail.discounts if detail else [],
             "discount_total": detail.discount_total if detail else None,
             "payments": detail.payments if detail else [],
+            "payment_totals": detail.payment_totals if detail else {},
+            "emballage_total": detail.payment_totals.get("EMBALLAGE", 0) if detail else None,
+            "pinnen_total": detail.payment_totals.get("PINNEN", 0) if detail else None,
             "recent": [
                 {"datetime": r.local(dt_util.get_default_time_zone()).isoformat(), "total": r.total}
                 for r in data.receipts[:RECENT_RECEIPTS]

@@ -263,6 +263,7 @@ class ReceiptDetail:
     discounts: list[dict]
     discount_total: float
     payments: list[str]
+    payment_totals: dict[str, float]
 
 
 def parse_receipts(raw: dict) -> list[Receipt]:
@@ -291,12 +292,19 @@ def parse_receipt_detail(raw: dict) -> ReceiptDetail:
         {"name": d.get("name") or "", "amount": (d.get("amount") or {}).get("amount") or 0}
         for d in det.get("discounts") or []
     ]
+    payments = det.get("payments") or []
+    payment_totals: dict[str, float] = {}
+    for p in payments:
+        method = p.get("method") or ""
+        amount = (p.get("amount") or {}).get("amount") or 0
+        payment_totals[method] = round(payment_totals.get(method, 0) + amount, 2)
     return ReceiptDetail(
         id=det.get("id") or "",
         items=items,
         discounts=discounts,
         discount_total=round(sum(d["amount"] for d in discounts), 2),
-        payments=[p.get("method") or "" for p in det.get("payments") or []],
+        payments=[p.get("method") or "" for p in payments],
+        payment_totals=payment_totals,
     )
 
 

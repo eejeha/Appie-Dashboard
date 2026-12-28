@@ -87,6 +87,9 @@ async def test_setup_creates_entities(hass: HomeAssistant, api) -> None:
     receipt = hass.states.get("sensor.albert_heijn_laatste_kassabon")
     assert float(receipt.state) == 36.16
     assert receipt.attributes["items"][0]["name"] == "Bio banaan"
+    assert receipt.attributes["payment_totals"] == {"PINNEN": 36.16}
+    assert receipt.attributes["pinnen_total"] == 36.16
+    assert receipt.attributes["emballage_total"] == 0
 
     month = hass.states.get("sensor.albert_heijn_uitgaven_deze_maand")
     assert month.attributes["state_class"] == "total"

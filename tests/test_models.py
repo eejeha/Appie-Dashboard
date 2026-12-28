@@ -164,6 +164,22 @@ def test_receipts():
     assert models.pos_name("AHORNSIROOP") == "Ahornsiroop"
     assert detail.discount_total == -0.7
     assert detail.payments == ["PINNEN"]
+    assert detail.payment_totals == {"PINNEN": 36.16}
+
+
+def test_receipt_payment_totals_split_per_method():
+    detail = models.parse_receipt_detail({"data": {"posReceiptDetails": {
+        "id": "r3",
+        "products": [],
+        "payments": [
+            {"method": "EMBALLAGE", "amount": {"amount": 0.15}},
+            {"method": "PINNEN", "amount": {"amount": 4.0}},
+            {"method": "EMBALLAGE", "amount": {"amount": 0.15}},
+            {"method": "PINNEN", "amount": {"amount": 2.56}},
+        ],
+    }}})
+    assert detail.payments == ["EMBALLAGE", "PINNEN", "EMBALLAGE", "PINNEN"]
+    assert detail.payment_totals == {"EMBALLAGE": 0.3, "PINNEN": 6.56}
 
 
 def _lines(*rows):

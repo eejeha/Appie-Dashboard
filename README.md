@@ -21,7 +21,7 @@ Een 100% ge-vibe-code Home Assistant-integratie voor je Albert Heijn-account (de
 |---|---|
 | `todo.albert_heijn_boodschappenlijst` | De boodschappenlijst. Aantal en bonus staan in de omschrijving van een item. |
 | `sensor.albert_heijn_bonus_voor_ons` | Aantal relevante aanbiedingen. Attribuut `offers`: lijst met `title`, `mechanism` ("1 + 1 GRATIS"), `price`, `price_was`, `image`, `source` (`op_lijst` / `persoonlijk` / `eerder_gekocht`), `on_list`, `activated`, `end_date`. Ook `period_start`, `period_end`, `on_list`, `personal`. |
-| `sensor.albert_heijn_laatste_kassabon` | Totaal van de laatste kassabon (€). Attributen `datetime`, `items`, `discounts`, `discount_total`, `payments`, `recent` (laatste 10 bonnen). |
+| `sensor.albert_heijn_laatste_kassabon` | Totaal van de laatste kassabon (€). Attributen `datetime`, `items`, `discounts`, `discount_total`, `payments`, `payment_totals` (bedrag per betaalwijze), `emballage_total`, `pinnen_total`, `recent` (laatste 10 bonnen). |
 | `sensor.albert_heijn_uitgaven_deze_maand` | Som van de kassabonnen deze maand (€, reset op de 1e; met langetermijnstatistiek). |
 | `button.albert_heijn_vaak_gekocht_1` … `_10` | Je tien vaakst gekochte producten, op volgorde. Naam en plaatje volgen het product; attributen `title`, `times_bought`, `product_id`, `bonus`, `on_list`, `quantity_on_list`. Indrukken = op de lijst zetten. Producten die AH niet online verkoopt (losse bananen) gaan er als vrije tekst op. |
 
